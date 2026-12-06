@@ -2,6 +2,14 @@
 
 Research manuscripts and written proofs in quantum information theory. Each entry includes a PDF and a short description of its results.
 
+## Cross-system negativity distribution in multiqubit systems
+
+**Authors:** Dong-Dong Dong
+
+**Main result:** The paper gives a sharp upper bound on the sum of powered cross-cut two-qubit negativities at fixed global negativity for pure states. For mixed states it gives the exact minimum global convex-roof extended negativity at each fixed cross-cut power sum. Both bounds hold for powers at or above 7/2 on arbitrary multiqubit cuts and at or above 2 on four-qubit two-versus-two cuts.
+
+[PDF](papers/MS7-Negativity.pdf) · [Proof certificates](papers/cross-cut-negativity-certificates.zip)
+
 ## Sharp Bounds on Pairwise Entanglement of Formation Across Multiqubit Bipartitions
 
 **Authors:** Dong-Dong Dong, Tariq Aziz, Xue-Ke Song, Liu Ye, and Dong Wang
