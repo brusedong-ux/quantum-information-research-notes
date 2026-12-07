@@ -1,0 +1,297 @@
+Arbitrary qubit cuts: direct logarithmic comparison by a common Bell projection
+6 December 2026
+
+Let F(t)=log2(1+t)^p. Throughout this file F denotes this power, not
+Bell fidelity. Let n_j be the ordinary negativities of all two-qubit
+cross edges of a normalized pure state and write its global PT norm as
+2^k(1+q), with 0<=q<1 and s=log2(1+q). We seek sum F(n_j)<=k+F(q).
+The common projection retains the scores of the same failure state on
+all unmeasured edges. A per-edge addition of the failure probability
+would discard this information.
+
+1. Inputs from the ordinary-negativity manuscript
+
+The ordinary MS7-Negativity.tex, appendix neg:joint-proof, proves:
+(a) Each edge has a witness weight w_j and entropy cost zeta_j=w_j W(C_j).
+Weights on each vertex sum to at most one, w_j>=n_j^(3/2), and
+w_j>=2fidelity_j-1. The sum of the costs on any actual residual graph
+is at most its EOF. One has zeta_j>=n_j^3, zeta_j>=(1/.708)n_j^3
+if n_j<=.5, and zeta_j>=n_j^(5/2) if n_j>=.5. These follow from the
+local cubic, weak-Bell, and nW(n) bounds in the ordinary appendix.
+(b) Full matching EOF can be deducted when all its endpoints are
+traced out. This physical input uses the selected-two-qubit strong
+superadditivity from the separate two-qubit EOF paper, cited there.
+In particular an edge of negativity 1-d has EOF>=1-d/ln(2).
+(c) For T<=1, arbitrary pure cuts have sum n_j^3<=T^3. This holds
+also for T>=1 because sum n_j^3<=E_F<=log2(1+T)<=T^3 in the pure case.
+(d) For a matching containing k edges, let e be the failure probability
+of jointly projecting their respective Bell vectors. On the untouched
+qubits write omega=(1-e)phi+e sigma with phi the normalized pure
+success state. Put v_j=(1-e)N(phi_j). The selected optimal witnesses
+of omega give failure scores r_j=[Tr W_j sigma_j]_+, with
+  n_j<=v_j+e r_j,     sum n_j^2 r_j<=E_F(omega),
+  sum v_j^3<=(q+e)^3.
+The last bound follows from (1-e)(1+T_phi)<=1+q and (c).
+The score estimate remains valid on any induced subset of the remaining
+endpoints by taking the same partial traces in omega and sigma. Also
+sum r_j<=2 on each vertex: the failed-state star filter proof gives
+sum r_j/(1+imbalance_j)<=1 and each imbalance_j<=1. Zero success
+probability causes no difficulty using unnormalized v=0.
+(e) For d=1-n, the Bell failure probability of the individual edge is
+at most lambda(d)d, lambda(d)=(1+d/(8-7d))/2. Every adjacent edge has
+n<=K(d)d, K(d)=2.19 lambda(d). At both endpoints together the sum of
+other n_j^(3/2) is <=4 lambda(d)d by (a). The common sign witness on
+m edges gives sum n_j<=m-2+(1+T)/2^(m-1).
+(f) On mixed residual graphs, sum n_j^2<=30 E_F. This is the coarse
+squashed-entanglement comparison used in the same ordinary appendix.
+
+2. Scalar functions and mandatory matching
+
+The original elementary first-branch transfer uses p>6ln(2), p<=9/2.
+Put sigma=p/(2ln(2)). The derivative of F(n)/n^r has the sign of
+p-r(1+n)ln(1+n)/n. Thus F(n)<=n^sigma always, and for p>=6ln(2)
+we have F(n)<=n^3 on [0,1]; this gives the integer nodes and the
+k=0 low branch using (c). Section 5 gives the replacement when
+79/20<=p<6ln(2).
+For all n_j<=a the objective is at most Gamma(a) times the available
+entropy budget, with
+  Gamma(a)=max{F(a)/a^(5/2), .708 F(b)/b^3},  b=min(.5,a).
+Define G(a)=max_(0<=n<=a) F'(n)/n^2, with the limit at zero. The
+ratio increases until p-1=(3+2/n)ln(1+n), then decreases; the
+right side increases. The code brackets the maximum if necessary.
+
+In a putative violation let theta=(1+F(q))/(1+s) and choose tau
+such that either Gamma(tau) or the tighter cost coefficient of
+theorem3_net_cost.txt is at most theta. There must be at least k edges with n>tau:
+all others have F(n)<=theta zeta; each selected excess is <=1-theta
+because F<=zeta and F<=1. Fewer than k would imply the desired bound
+on using sum zeta<=k+s. The program verifies tau>.523; any two such
+edges are disjoint since adjacent sums are <1.045. Fix the top k
+edges, D=sum_i(1-n_i), and a the largest remaining edge disjoint
+from them. Local pure spectators can be adjoined if the remainder
+was empty, giving a zero dummy edge. Put
+  h0=1-tau,   h=min(h0,1-a,D),    e<=lambda(h)D,
+  B=s+cD,    B0=s-1+c(D+1-a),    c=1.443>1/ln(2),
+  b0=min(1,D+(1+q)/2-a).
+The sign constraints give a<=q+D and cap b0 on edges disjoint also
+from a. B and B0 bound EOF with the initial matching, or with that
+matching plus a, respectively, by (b).
+
+The net loss per D from the selected edges after paying their incident
+edges is at least
+  L(h)=[1-F(1-h)]/h - 4 lambda(h) F(K(h)h)/(K(h)h)^(3/2).
+This decreases with h by convexity of F and the ratio property. The
+unconditional bound is D < (s-F(q))/[(sigma-5/2)tau^(7/2)]. Where
+L(h0)>c we also have D < (s-F(q))/(L(h0)-c); this comparison is
+verified throughout q>.95. The latter bound uses the crude remainder
+budget B. The unconditional bound uses
+sum(zeta-F)<s-F(q) and n^(5/2)-F(n)>=(sigma-5/2)tau^(7/2)(1-n)
+on each selected edge, from -ln n>=1-n and sigma<=7/2.
+When D=0 the Bell factors split and (c) settles the remainder.
+
+3. Joint payment inequalities
+
+It suffices to bound the disjoint remainder by F(q)+L(h)D. Write
+P=F(q)+L(h)D. The following are alternative upper estimates.
+
+* Gamma(a)B.
+* The good remainder costs at most A(q+e), where A(t)=F(t) for
+  t<=1 and A(t)=t^3 above 1. The increase from the failed state
+  is <=e G(a)B: convexity in n gives the tangent bound
+  F(n)-F(v)<=e F'(n)r, and (d) controls its sum. The verifier
+  bounds A(q+e)-F(q) by e times the largest requisite derivative.
+* On a range where F(t)/t^3 increases all the way to q+2e, the
+  good remainder plus the failure increment of a alone costs at most
+  F(q+2e). Its neighbors have n<=K(1-a)(1-a); summing their failure
+  scores gives at most four. On edges disjoint from a the improved
+  budget B0 and cap b0 apply. This upper estimate is therefore
+  F(q+2e)+e[4F'(min(1,K(1-a)(1-a)))+G(b0)B0].
+* Keep a with the matching. Write
+  J=4 lambda(1-a)(1-a)F(t)/t^(3/2), t=min(1,K(1-a)(1-a)).
+  Its neighbor cost is <=J. Other edges contribute at most
+  min{Gamma(b0),30F(b0)/b0^2} B0 by (a),(f). One may instead
+  bound all the extras by Gamma(min(a,max(t,b0)))(B-a^3) using (a).
+
+4. Domain, limits, and rescaling used by the verifier
+
+Put u=1-q, x=D/u, y=(1-a)/u, w=x+y-1>=0, z=min(x,y), and
+be=(1-s)/u. Then B0=u[c(x+y)-be]. It suffices to use 0<=y<=20:
+for q<=.95 this is automatic; otherwise y>=20 gives a<=1-20u<=q^20.
+When a>=.708^2, Gamma(a)=F(a)/a^(5/2)<=a^(sigma-5/2)<=q^p<=F(q),
+since 20(sigma-5/2)>=p. For smaller a use monotonicity and
+Gamma(.708^2)<.708<F(.95), valid since F(.708^2)<(.708^2)^3 at
+p=79/20. Thus Gamma(a)B always pays.
+The compact box includes q=1 only as a limiting endpoint; the
+physical integer value is already settled. The normalized x-bound
+uses [1-F(q)]/u and be via finite divided differences and a positive
+logarithm series. For a>=.708^2 the normalized Gamma(a) estimate uses
+  (1-Gamma(a))/u = y[(1-F(a))/(1-a)-(1-a^(5/2))/(1-a)]/a^(5/2).
+
+For the separated-edge test divide the difference by Du. Let m be
+a lower bound on F'' over [q,1], M an upper bound over [q,q+2e],
+and M0 an upper bound over [1-h,1]. Then F'(1)-F'(q)>=m u,
+[1-F(1-h)]/h>=F'(1)-M0 h/2, 2lambda(h)-1<=u z/(8-7h),
+and F(q+2e)-F(q)<=2eF'(q)+2M e^2. Bound h<=u z and
+F(t)<=t^p/(ln2)^p, F'(t)<=p t^(p-1)/(ln2)^p in the small terms.
+These are exactly the terms called normalized in the program.
+
+For the last test divide by u^2. With m a lower bound on F'' over
+[min(a,q),1], the selected heads plus a give margin (before paying
+any neighbors) at least
+  F'(a)w/u + m[(y-1)^2+xy]/2.
+Indeed the Taylor lower bound at a applies to q, and the average
+derivative on each interval [1-d_i,1] is >=F'(a)+m(1-a)/2 because
+d_i<=1-a. The normalized costs to subtract are, with rr=w+1/2,
+  4lambda(h)x (ln2)^(-p)(K(h)z)^(p-3/2) u^(p-5/2),
+  4lambda(1-a)y (ln2)^(-p)(K(1-a)y)^(p-3/2) u^(p-5/2),
+  30(ln2)^(-p) rr^(p-2) u^(p-3) [c(x+y)-be].
+These are the H,A,E expressions in the program. Replacing w/u by
+the lower nonnegative bound w_lower/u_upper remains valid near u=0.
+
+The file theorem3-projection-20261206.py uses the fixed-point outward
+arithmetic of theorem3_intervals.py in this directory. Its normalized
+logarithm evaluations use Decimal.ln (correctly rounded) with outward
+quantization; rational powers are enclosed by integer root bounds.
+Each leaf is certified by a strict inequality or by infeasibility.
+At any certified base p, convex allocation of the bounded entries
+log2(1+n_j)^p extends the theorem to all larger powers. The paired
+Bell-plus-remaining-pure-pair examples attain every boundary value.
+
+5. Tightened score bounds and the low-branch input below 6 ln 2
+
+For p>=79/20 the weak ratio F(n)/n^3 increases through n=.502, and
+.708 F(.5)/(.5)^3<1. On the strong sector F(n)/n^(5/2) increases
+through n=1, hence F(n)<=zeta on the entire interval. The estimate on
+D with denominator L(h0)-c is used only if this number is positive.
+It is positive for all q-bands intersecting q>.95, as checked in code.
+The other D bound remains available at all q.
+
+The scalar low-branch result at power 39/10 applies whenever the list
+has cubic norm <=t<=1 and every distinct pair has sum <=1.045. For
+v_j=(1-e)N(phi_j), adjacent sums are <=1.045(1-e); disjoint sums
+are <=(1-e+t)/2 for t=q+e, by the two-edge witness on phi. Hence the
+good budget is F(t) when t<=1. When t>1 instead apply the same result
+to the list v_j/t. Its cubic norm is <=1, its pair sums meet the cap,
+and concavity gives log(1+t x)<=t log(1+x). This yields t^p on that
+side of 1. For the test treating the leading residual edge separately,
+the augmented list with that v increased by e has cubic norm <=q+2e,
+adjacent sums <=1.045(1-e)+e<=1.045, and disjoint sums <=(1+q+2e)/2.
+The extended low-branch certificate theorem3_low_transfer.py with
+its accompanying note admits pair sums <=1.05 and cubic budget through
+1.1 at p>=79/20. This applies to the original and augmented lists:
+when q+2e<=1.1 the augmented disjoint sum is at most (1+1.1)/2.
+Thus the same argument pays F(q+2e) through 1.1, and F(q+e) through
+1.1 for the original list. On boxes that touch
+q=1, the equivalent sufficient condition 2 lambda(h) x<=1 avoids a
+spurious rounding obstruction. For p>=6ln(2) one can instead check
+monotonicity of F(t)/t^3 through the small upper limit used in code.
+The binary witness for a disjoint pair and the ordinary cubic input
+provide the required hypotheses for the original k=0 state as well.
+
+The sharp individual Bell failure coefficient is
+lambda_exact(d)=1/[1+sqrt(2(1-d)/(2-d))]. It is an improvement on the
+rational lambda in (e); the original rational expression remains an
+upper bound for (2lambda_exact(h)-1)/u. For any neighboring edge of
+negativity n, substitute the stronger weight w>=max(n^(3/2),b(n),
+n(1+lmax^(-2))/2), where
+ b(n)=2sqrt(2n(1+n))-2n-1, lmax=sqrt(2+2/n)-1.
+The last lower bound follows from n<=2/(l^2+2l-1), l^2=(1+s)/(1-s),
+and w>=n/(1+s). All matching-weight and Bell assertions are those in
+the ordinary proof. On each of 1024 subintervals the program bounds
+F/w using the increasing F/n at the right endpoint and decreasing
+1+s_max at the left endpoint, and F at the right endpoint divided by
+positive b at the left. Taking prefixes gives the replacement for
+the ratio F(t)/t^(3/2) in the incident payments. The old larger formula
+still suffices for the normalized small-u comparisons.
+
+The additional tests in theorem3_net_cost.py and theorem3_net_cost.txt
+use the physical charge zeta>=n W(n) on n>=1/3 to compute a stronger
+Gamma and charge head losses jointly with the residual entropy budget.
+They are additional sufficient comparisons. The normalized Gamma
+identity in section 4 is used only for its original power formula.
+
+One further test uses that all edges of n larger than an absolute
+cutoff t>=.523 form a matching. Choose t at most the smallest selected
+head, let V bound all other n (including edges touching the heads),
+g=Gamma(t), and M=V max(0,Gamma(V)-g), with the stronger Gamma. In the
+strong sector Gamma(V) bounds F(n)/(nW(n)); therefore
+  F(n)<=g zeta(n)+M W(n)     for every extra strong edge.
+For extra weak edges the first term alone suffices. The full W-cost
+of the extra strong edges is at most s+sum_top(1-W(n_i)), since they
+form one matching with the top heads. Summing and retaining the full
+fractional-charge subtraction for the heads yields the sufficient
+margin
+  F(q)-(g+M)s
+      +D min_top { Q(t_i)-g[1+t_i H_W(t_i)]-M H_W(t_i) },
+  H_W(t)=(1-W(t))/(1-t),    Q(t)=(1-F(t))/(1-t).
+The minimum is at the lowest allowed head if F''>=(nW(n))'', as
+independently verified by convex_net. Indeed (nW)''>=W'' for n>=.523:
+W'>=n/ln(2), W''<=1/[3n^2 ln(2)] by the positive atanh series, and
+6n^3>=1-n. Also g+M<=1. Thus F-g nW-MW is convex. This gives the
+common secant comparison at the lower head endpoint. The code tries
+the cutoffs .523,.55,.60 when admissible.
+
+The final form also recovers the unused fractional matching weight at
+EVERY strong edge, including those outside the displayed heads. For a
+weak extra edge j use weight F(n_j)/(g W(C_j)), at most w_j. On every
+strong edge i put the highest weight consistent with its endpoint
+budgets following these weak assignments. This completes a fractional
+matching because all strong edges are disjoint. Put
+ A(n)=min{2.19 lambda(1-n)(1-n),1.045-n}, J(n)=min(g,Gamma(A(n))).
+The assigned weak weight on each of its endpoints is at most
+J(n)(1-w_i)/g. Its effective expense times g is therefore at least
+ (g-J(n)) W(C_i)+J(n) zeta_i >= [g-J(n)(1-n)] W(n).
+Consequently the required extra multiplier M on the remaining strong
+matching never exceeds
+ sup_(cutoff<n<=V) [F(n)/W(n)-g+(1-n) J(n)]_+.
+On each dyadic subinterval evaluate F(n)/W(n) at the upper endpoint
+(it increases by the entropy ratio comparison in theorem3_net_cost.txt)
+and (1-n)J(n) at the lower endpoint. A prefix maximum on 1024 cells,
+with the final partial cell evaluated directly, is a rigorous upper bound.
+For the selected heads the loss coefficient also gains (g-J(t))W(t)
+at the lower head endpoint t, as this recovery grows with the head value.
+For the displayed strong residual edge a, the excess
+ [(g+M-J(a))+a J(a)]W(a)-F(a)
+is additional available credit if positive. The common matching budget
+for all extra strong edges and the common fractional matching budget
+are both used once in this derivation.
+Final local cost refinements and reproduction
+============================================
+The implementation uses the portable theorem3_intervals.py in this directory.
+It uses the stronger cost zeta >= (42/25)n^3 on [1/4,1/3], verified by
+theorem3_middle_edge_cost.py from the ordinary manuscript's joint bound
+on n, the Bell parameter and concurrence. The residual matching comparisons
+in theorem3_net_cost.py may use the two additional adjacent-edge caps
+1.093-1.08 n and 1.121-1.12 n; theorem3_adjacent_cost.py checks both
+using the three-qubit ordinary-negativity region. Terms using only the
+earlier looser cap are still upper bounds. The derivations of the cost
+reallocation and the joint matching comparisons are in theorem3_net_cost.txt.
+
+Run from the project root with standard Python 3:
+    python -B proofs/matching/theorem3_low_transfer.py
+    python -B proofs/matching/theorem3_middle_edge_cost.py
+    python -B proofs/matching/theorem3_adjacent_cost.py
+    python -B proofs/matching/theorem3-projection-20261206.py 399/100
+    python -B proofs/matching/theorem3-projection-20261206.py 4
+The low-branch scalar has 16 interval leaves at p=39/10 (T<=1) and the
+extended list bound has 14 at p=79/20 (radius <=1.1). The middle-cost
+check has 564 leaves; the two adjacent-pair checks have 16,880 and
+14,073. The two full projection calculations give
+    PASS p=399/100, q_slabs=0:256, boxes=67947, maximum_depth=31
+    PASS p=4, q_slabs=0:256, boxes=40259, maximum_depth=26
+An independent endpoint-arithmetic implementation, theorem3_endpoint_audit.py,
+uses the same physical comparisons and certified integer powers. Running
+it with --band 0 96, --band 96 128, --band 128 160, and --band 160 256
+at 399/100 verifies 2156, 29310, 22529, and 12593 boxes respectively,
+for a total of 66588 boxes with maximum depth 31. The partition depends
+on the numerical enclosures; both runs cover every q in the full range.
+The default argument is 399/100. Thus p=3.99 and all larger powers
+suffice independently of size on every branch.
+The paired states attain the bound at every value of the global resource.
+An attempted full cover at 159/40 (3.975) reached the dyadic grid
+resolution near (q,x,y)=(0.42578125,0.52087716,0.83251953).
+At p=79/20 and the exact point (q,x,y)=(.50,.62,.94), all comparisons
+still fail; the best net margin is bounded above by -0.01113845. This
+is a scalar obstruction to the current certificate, not a quantum-state
+counterexample. Every p<2 is excluded by the weak W family in the text.
+
