@@ -1,0 +1,15 @@
+{
+  "scope": "Exact algebraic checks supporting Theorem 3 within the nonnegative symmetric four-amplitude paired six-qubit family.",
+  "paper": "Trade-off between Cross-System Pairwise Entanglement and Subsystem Purity in Multiqubit Systems",
+  "manuscript_sha256": "3759bd3f512b87460ec11ce23f258dcad1c8961a2b88d9166615afbdcd188863",
+  "upstream_files": {
+    "certify_six_qubit_real_roots.py": "057c1008b7ba07afd4437f0ce30e695c831448ad18eedf5c5b3e6a041ef92dd2",
+    "verify_six_qubit_interval_exceptions.py": "f023f52384e24a543b75617f49ad01d458771d01946b5d235fbdae33bcd52d18",
+    "certify_six_qubit_branch_projection.m": "81cd53de406b4c613c1a3f5504f42f505598777dee30b87f283b1007221b168b",
+    "project_six_qubit_branch_bounds.m": "300268c0e4312407049b0c9ff25823ac91b1d1989d1baf8cd2b4dca582be9f6f",
+    "project_six_qubit_main_monotonicity.m": "54dd6020c1b1447996d9d042a4d8552dc4606520f18a2cf0cc6958de51d57d63",
+    "P_equal_one_third_factors.txt": "ee0b358c074c07d3ef4308a7bddea2ac799a474cd7078ac82b4dd663819dfe47",
+    "Y_equal_seven_fourths_factors.txt": "556fdabb0d8f24ce5c1c1dd16958afd8b75fc4c08564b231dfa5c9542100c4d6",
+    "purity_derivative_factors.txt": "c415d72572b0b86ca85d785349c9124820eeb5594b6dd777f1312ba7427e6ccb"
+  }
+}

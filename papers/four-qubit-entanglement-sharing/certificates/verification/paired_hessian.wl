@@ -1,0 +1,30 @@
+ClearAll["Global`*"];
+rat[x_]:=Factor[Together[x]];
+check[name_,expr_]:=If[TrueQ[rat[expr]===0],Print["PASS ",name],Print["FAIL ",name," ",InputForm[rat[expr]]];Exit[1]];
+den=(1+u)^2 (3-k+2u);
+v=(3+u)(1-3k+5u-u k+2u^2)/den;
+g=(9-19k+30u-8u k+15u^2-u^2 k+2u^3)/den;
+j=1/(1+u);
+S0=rat[(1-v)/(1-u/k)]; Q0=rat[u/k S0];
+quad[v_,j_]:=(1+2v-g)^2-4v(j-1)^2;
+disc[v_,j_]:=(g-v)^2-4v j^2;
+rr=1-u(1+k)^2(3+u)/(k^2(2+u)^2);
+check["square root is correct",quad[v,j]-Q0^2];
+check["edge ratio",disc[v,j]-rr S0^2];
+(* Directional second derivative in v,j. dd0 is the term independent of psi. *)
+curv[a_,b_] := Module[{q1,q2,w1,w2,dS,ddS},
+ q1=4a(1+2v-g)-4a(j-1)^2-8v b(j-1);
+ q2=8a^2-16a b(j-1)-8v b^2;
+ w1=-2a(g-v)-4a j^2-8v j b;
+ w2=2a^2-16a j b-8v b^2;
+ dS=-a+q1/(2Q0);ddS=q2/(2Q0)-q1^2/(4Q0^3);
+ check["stationary " <> ToString[{a,b}],dS+k w1/(2S0)];
+ {rat[ddS+k w2/(2S0)],rat[w1]}];
+{aa,ga}=curv[1,0];{bb,gb}=curv[0,1];{ab,gab}=curv[1,1];
+ab=rat[(ab-aa-bb)/2];
+mm=49-15k+(45-3k)u+8u^2;
+ll=-9-9k+(27-21k)u+(36-4k)u^2+8u^3;
+fac=v(1+k)(1+u)^4(3-k+2u)^2/(16(u/k)k^4(2+u)^4);
+check["linear rank-one determinant part", (aa gb^2+bb ga^2-2ab ga gb)/(4S0^3)-fac ll];
+check["base Hessian determinant", aa bb-ab^2+fac k^3 mm];
+Exit[0];

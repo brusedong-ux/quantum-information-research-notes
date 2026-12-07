@@ -16,7 +16,7 @@ For pure states, the paper bounds the sum of powers of ordinary two-qubit logari
 
 **Main result:** For arbitrary pure and mixed four-qubit states across a two-versus-two cut, the paper determines the exact maximum of the sum of cross-system concurrence powers at fixed subsystem purity, for every real power of at least 2. It gives the transition between equal and concentrated sharing and shows that 6 is the smallest power at which concentration is optimal for every purity.
 
-[PDF](papers/four-qubit-entanglement-sharing.pdf) · [Proof certificates](papers/four-qubit-entanglement-sharing-certificates.zip)
+[Paper and proof files](papers/four-qubit-entanglement-sharing/) · [PDF](papers/four-qubit-entanglement-sharing/four-qubit-entanglement-sharing.pdf) · [Proof certificates (ZIP)](papers/four-qubit-entanglement-sharing/four-qubit-entanglement-sharing-certificates.zip)
 
 ## Cross-system negativity distribution in multiqubit systems
 
@@ -24,7 +24,7 @@ For pure states, the paper bounds the sum of powers of ordinary two-qubit logari
 
 **Main result:** The paper gives a sharp upper bound on the sum of powered cross-cut two-qubit negativities at fixed global negativity for pure states. For mixed states it gives the exact minimum global convex-roof extended negativity at each fixed cross-cut power sum. Both bounds hold for powers at or above 7/2 on arbitrary multiqubit cuts and at or above 2 on four-qubit two-versus-two cuts.
 
-[PDF](papers/MS7-Negativity.pdf) · [Proof certificates](papers/cross-cut-negativity-certificates.zip)
+[Paper and proof files](papers/cross-cut-negativity/) · [PDF](papers/cross-cut-negativity/MS7-Negativity.pdf) · [Proof certificates (ZIP)](papers/cross-cut-negativity/cross-cut-negativity-certificates.zip)
 
 ## Sharp Bounds on Pairwise Entanglement of Formation Across Multiqubit Bipartitions
 
@@ -32,7 +32,7 @@ For pure states, the paper bounds the sum of powers of ordinary two-qubit logari
 
 **Main result:** For arbitrary multiqubit pure and mixed states across any bipartition, the paper gives a sharp upper bound on the sum of the powered cross-cut two-qubit EOFs at fixed global EOF for every power at or above 2.78102. For arbitrary four-qubit pure states across a two-versus-two cut, the optimal threshold is approximately 1.3608, which is also optimal for single-qubit EOF monogamy.
 
-[PDF](papers/cross-cut-eof/sharp-bounds-on-pairwise-entanglement-of-formation.pdf) · [Results and scope](papers/cross-cut-eof/README.md) · [Version cross-cut-eof-v2](https://github.com/brusedong-ux/quantum-information-research-notes/releases/tag/cross-cut-eof-v2)
+[Paper and proof files](papers/cross-cut-eof/) · [PDF](papers/cross-cut-eof/sharp-bounds-on-pairwise-entanglement-of-formation.pdf) · [Proof certificates (ZIP)](papers/cross-cut-eof/cross-cut-eof-certificates.zip) · [Results and scope](papers/cross-cut-eof/README.md) · [Version cross-cut-eof-v2](https://github.com/brusedong-ux/quantum-information-research-notes/releases/tag/cross-cut-eof-v2)
 
 ## Cross-System Pairwise Entanglement — Lower Bounds on I-Concurrence and Trade-offs with Subsystem Purity
 
@@ -40,4 +40,4 @@ For pure states, the paper bounds the sum of powers of ordinary two-qubit logari
 
 **Main result:** For arbitrary multiqubit mixed states, the sum of squared cross-system concurrences gives a sharp lower bound on normalized I-concurrence across the bipartition. For four-qubit states across a two-versus-two cut, the paper determines the exact maximum of this sum at fixed subsystem purity.
 
-[PDF](papers/cross-system-pairwise-entanglement.pdf)
+[Paper and proof files](papers/cross-system-concurrence/) · [PDF](papers/cross-system-concurrence/cross-system-pairwise-entanglement.pdf) · [Proof certificates (ZIP)](papers/cross-system-concurrence/cross-system-concurrence-certificates.zip)

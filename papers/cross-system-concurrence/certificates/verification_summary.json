@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "python_checks": {
+    "status": "passed",
+    "python_version": "3.12.14",
+    "python_exact_checks_executed": true,
+    "symbolic_resultants_regenerated_in_this_run": false,
+    "scope": "Theorem 3 restricted symmetric four-amplitude paired six-qubit family",
+    "arbitrary_six_qubit_global_optimality_proved": false,
+    "formal_proof_assistant_verification": false,
+    "elapsed_seconds": 4.538,
+    "special_parameter_checks": {
+      "half_parameter_cubic_root_counts": [
+        1,
+        1,
+        1
+      ],
+      "half_parameter_signs_c_b_cplusb_inner": [
+        [
+          1,
+          -1,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1,
+          1
+        ]
+      ],
+      "unit_parameter_factorization": true,
+      "k_two_zero_root_has_scale_one": true
+    }
+  },
+  "symbolic_regeneration": {
+    "executed": true,
+    "engine": "MATLAB R2020b with Symbolic Math Toolbox",
+    "projection_factor_sets_recognized": [
+      "discriminant",
+      "z_zero",
+      "z_one",
+      "inner_zero",
+      "denominator",
+      "h_zero"
+    ],
+    "regenerated_factor_files_match_supplied_exact_coefficients": {
+      "P_equal_one_third_factors.txt": true,
+      "Y_equal_seven_fourths_factors.txt": true,
+      "purity_derivative_factors.txt": true
+    }
+  },
+  "scope": "Restricted-family Theorem 3 algebraic verification, not unrestricted global optimality or formal proof-assistant verification."
+}

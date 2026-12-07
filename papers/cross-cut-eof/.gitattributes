@@ -1,0 +1,3 @@
+certificates/** -text
+*.pdf binary
+*.zip binary
