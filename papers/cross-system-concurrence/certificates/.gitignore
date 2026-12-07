@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+six_qubit_quartic_results/
+*.mat
+symbolic_projection_log.txt

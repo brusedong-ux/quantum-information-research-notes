@@ -1,0 +1,186 @@
+{
+  "A6": [
+    {
+      "k": 0.6830148663443754,
+      "solutions": [
+        {
+          "h": -4.848971296984151,
+          "physical": true
+        },
+        {
+          "h": 0.21941809305902824,
+          "physical": true
+        }
+      ]
+    },
+    {
+      "k": 1.6099951261523486,
+      "solutions": [
+        {
+          "h": -0.06634309198317861,
+          "physical": true
+        },
+        {
+          "h": 1.2340200505851027,
+          "physical": true
+        }
+      ]
+    }
+  ],
+  "C6": [
+    {
+      "k": 2.999185989559412,
+      "solutions": [
+        {
+          "h": 2.861683434591402,
+          "physical": true
+        }
+      ]
+    }
+  ],
+  "Y_bound": [
+    {
+      "k": 1.9665223244110908,
+      "solutions": [
+        {
+          "h": -0.0031815362135816714,
+          "physical": true
+        },
+        {
+          "h": 1.6763891485315494,
+          "physical": true,
+          "Y_less_7_over_4": true
+        }
+      ]
+    },
+    {
+      "k": 2.8403895818751184,
+      "solutions": [
+        {
+          "h": 2.688246309193437,
+          "physical": true,
+          "Y_less_7_over_4": true
+        }
+      ]
+    },
+    {
+      "k": 3.8250862693780756,
+      "solutions": [
+        {
+          "h": 3.7383280383792243,
+          "physical": true,
+          "Y_less_7_over_4": true
+        }
+      ]
+    }
+  ],
+  "derivative": [
+    {
+      "k": 0.4801606234493879,
+      "solutions": [
+        {
+          "h": 0.17777222671328022,
+          "physical": true,
+          "purity_derivative_negative": true
+        }
+      ]
+    }
+  ],
+  "derivative_special": [
+    {
+      "k": 0.5,
+      "solutions": [
+        {
+          "h": 0.18160088425581608,
+          "physical": true,
+          "purity_derivative_negative": true
+        }
+      ]
+    },
+    {
+      "k": 0.6830148663443754,
+      "solutions": [
+        {
+          "h": -4.848971296984151,
+          "physical": true
+        },
+        {
+          "h": 0.21941809305902824,
+          "physical": true,
+          "purity_derivative_negative": true
+        }
+      ]
+    }
+  ],
+  "fold_candidates": [
+    {
+      "k": 1.1629915851868176,
+      "solutions": [
+        {
+          "h": -0.4801606234493879,
+          "physical": true,
+          "possible_fold": true
+        },
+        {
+          "h": 0.9650138832997587,
+          "physical": true,
+          "possible_fold": false
+        }
+      ]
+    },
+    {
+      "k": 1.5509756681939688,
+      "solutions": [
+        {
+          "h": -0.08638352451919096,
+          "physical": true,
+          "possible_fold": false
+        },
+        {
+          "h": 1.1658830692456537,
+          "physical": true,
+          "possible_fold": true
+        }
+      ]
+    }
+  ],
+  "bounds_special": [
+    {
+      "k": 2,
+      "solutions": [
+        {
+          "h": 1.7175903177217136,
+          "physical": true,
+          "Y_less_7_over_4": true,
+          "P_less_1_over_3": true
+        }
+      ]
+    },
+    {
+      "k": 1.6099951261523486,
+      "solutions": [
+        {
+          "h": -0.06634309198317861,
+          "physical": true
+        },
+        {
+          "h": 1.2340200505851027,
+          "physical": true,
+          "Y_less_7_over_4": true,
+          "P_less_1_over_3": true
+        }
+      ]
+    },
+    {
+      "k": 2.999185989559412,
+      "solutions": [
+        {
+          "h": 2.861683434591402,
+          "physical": true,
+          "Y_less_7_over_4": true,
+          "P_less_1_over_3": true
+        }
+      ]
+    }
+  ]
+}

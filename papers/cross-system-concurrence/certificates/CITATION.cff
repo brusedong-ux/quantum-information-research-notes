@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the associated manuscript and the exact code version used."
+type: software
+title: "Six-qubit concurrence certificates"
+version: 1.0.0
+authors:
+  - family-names: Dong
+    given-names: Dong-Dong
+  - family-names: Song
+    given-names: Xue-Ke
+  - family-names: Ye
+    given-names: Liu
+  - family-names: Wang
+    given-names: Dong
+abstract: "Exact algebraic root and sign checks supporting the restricted six-qubit symmetric paired-family concurrence optimum."
+repository-code: "https://github.com/brusedong-ux/concurrence-six-qubit-certificates"
