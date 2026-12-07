@@ -2,6 +2,14 @@
 
 Research manuscripts and written proofs in quantum information theory. Each entry includes a PDF and a short description of its results.
 
+## Logarithmic-negativity sharing and global entanglement bounds
+
+**Author:** Dong-Dong Dong
+
+For pure states, the paper bounds the sum of powers of ordinary two-qubit logarithmic negativities across a cut at fixed global logarithmic negativity. The optimal single-qubit focal power is 2. The sharp boundary holds for α ≥ 1257/512 on four-qubit two-versus-two cuts and for α ≥ 3.99 on arbitrary multiqubit cuts. For mixed states, the paper determines the minimum global logarithmic convex-roof extended negativity at fixed pair sum for α ≥ 653/256 and α ≥ 3.99 on these respective cuts. Whether the pure-state bound holds at α = 2 for every cut remains open.
+
+[Paper and proof files](papers/cross-cut-log-negativity/) · [PDF](papers/cross-cut-log-negativity/MS7-LogNegativity.pdf) · [Proof certificates (ZIP)](papers/cross-cut-log-negativity/cross-cut-log-negativity-certificates.zip)
+
 ## Equal and concentrated entanglement sharing across a four-qubit bipartition
 
 **Authors:** Dong-Dong Dong
