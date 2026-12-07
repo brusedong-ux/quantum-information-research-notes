@@ -2,6 +2,14 @@
 
 Research manuscripts and written proofs in quantum information theory. Each entry includes a PDF and a short description of its results.
 
+## Equal and concentrated entanglement sharing across a four-qubit bipartition
+
+**Authors:** Dong-Dong Dong
+
+**Main result:** For arbitrary pure and mixed four-qubit states across a two-versus-two cut, the paper determines the exact maximum of the sum of cross-system concurrence powers at fixed subsystem purity, for every real power of at least 2. It gives the transition between equal and concentrated sharing and shows that 6 is the smallest power at which concentration is optimal for every purity.
+
+[PDF](papers/four-qubit-entanglement-sharing.pdf) · [Proof certificates](papers/four-qubit-entanglement-sharing-certificates.zip)
+
 ## Cross-system negativity distribution in multiqubit systems
 
 **Authors:** Dong-Dong Dong
