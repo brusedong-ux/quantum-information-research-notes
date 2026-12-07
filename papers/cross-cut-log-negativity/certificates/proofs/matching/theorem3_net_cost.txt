@@ -1,0 +1,209 @@
+Direct logarithmic comparison using the full graph entropy budget
+6 December 2026
+
+This module adds sufficient tests to theorem3-projection-20261206.py. It does
+not itself certify an exponent over the whole state space. Use the host's
+notation F(t)=log2(1+t)^p, s=log2(1+q), and its selected k mutually disjoint
+edges. Their deficits sum to D and each deficit is at most h. The variable a
+is the largest edge remaining after removal of all selected endpoints.
+
+1. Ratio on the residual edges
+
+Write W(n)=h2((1-sqrt(1-n^2))/2). The ordinary manuscript gives zeta>=n^3,
+zeta>=n^3/.708 for n<=1/2, and zeta>=n W(n) for n>=1/3. On [0,1/3], use
+.708 F(n)/n^3 in the basic version; section 7 strengthens the upper portion
+of that region in the final implementation. On [1/3,v] use F(v)/(v W(v)).
+The maximum of these endpoint bounds dominates every nonzero edge with n<=v.
+When v<=1/2, the weak bound
+at v is available over the entire interval as an additional bound. Gamma(v)
+denotes any of these joint upper bounds, and can also be capped by 1.
+
+For 3.9<=p<=5, both endpoint substitutions are justified. On [0,.71],
+W(n)/n^2 decreases (binary entropy series) and
+3(1+n)ln(1+n)/n < 3.9. Thus F/n^3 and F/(nW) increase there. For n>=.71,
+W'(n)<=1/ln2 and W(n)/n^2>=1+(1-n^2)/4. Monotonicity of n[1+(1-n^2)/4]
+and (1+n)ln(1+n)/n give
+    [(1+n)ln(1+n)/n](1+nW'(n)/W(n))
+      <= 2 ln2 + 2/[.71(1+(1-.71^2)/4)] < 3.9.
+The code verifies the two numerical strict inequalities by interval arithmetic.
+The strong ratio equals 1 at n=1 and the weak ratio at n=1/3 is also <=1
+by the strong ratio bound there or by direct evaluation of .708 F(1/3)/(1/3)^3.
+For tiny dyadic n the supplementary bound .708 (1/ln2)^5 sqrt(n) avoids division
+by a rounded cubic lower bound.
+
+2. The full matching and incident expenses at fixed scale
+
+Set A(d)=min{2.19 lambda(d)d,1.045-(1-d)}; this bounds edges incident to a
+selected head of deficit d, by the two different adjacent-edge bounds.
+The sum of incident scores F per head is bounded by I(d)=4lambda(d)d star(A(d)),
+using the residual star weight at the two endpoints. The host certifies the
+nondecreasing star envelope. All such expenses can be summed even when an edge
+is thereby included twice.
+
+If heads stay in the full graph, subtract their own zeta>=tW(t) from its entropy
+budget k+s. Their incident edges need no separate payment. All unselected edges
+are bounded by V=max{a,A(h)}. A sufficient lower bound for the target margin is
+    F(q)-Gamma(V)s + D min_{1-h<=t<=1} [1-F(t)-Gamma(V)(1-tW(t))]/(1-t).
+Alternatively remove the endpoints of all k heads and charge their full EOF
+W(t); the selected-pair strong superadditivity of EOF (ordinary manuscript)
+leaves the same entropy budget minus their full expenses. Pay I(1-t) for the
+incident edges and use V=a. In the preceding head secant, replace tW(t) by
+W(t) and subtract I(1-t)/(1-t). A dyadic Gamma upper bound is fixed as the
+same multiplier in both the constant and every head term.
+
+3. Separating the largest remaining disjoint edge
+
+Let b0=D+(1+q)/2-a, the sign bound on edges disjoint also from a.
+It is valid to separate a in either of two ways, independently of the choice
+for the k initial heads. If a remains in the entropy sum, subtract
+    z_a=max{a^3, aW(a) if a>=1/3, a^3/.708 if a<=1/2}.
+Outside the half-interval tests the corresponding candidate is simply absent.
+If the two endpoints of a are removed through EOF strong superadditivity,
+subtract W(a) instead, and pay I(1-a) for its incident edges. In either case
+pay F(a) explicitly. If a is removed but some original heads stay on the graph,
+they are disjoint from a and their unchanged marginals can still be charged to
+the leftover EOF budget. These arguments also apply with the roles reversed.
+
+The cap on the remaining edges can be read directly from the selected endpoints:
+    V=max{A(h) when initial heads stay, min(a,max{b0,A(1-a) when a stays})}.
+In this formula an omitted argument in the maximum is zero. This gives the other
+four returned margin bounds. Implementation uses lower bounds on each removed
+expense, upper bounds on the incident payments, and physically capped edge
+values. No independence of pair marginals is used.
+
+4. Sharp evaluation of the head secants
+
+Use K(t)=(1-W(t))/(1-t), H(t)=1+tK(t) and Q(t)=(1-F(t))/(1-t). The positive
+series 1-W(t)=sum_(j>=1) a_j(1-t^2)^j has coefficients
+a_j=1/[(2j)(2j-1)ln2], whose sum is one. To upper-bound K, factor 1-t,
+sum 32 terms, and bound the tail by (1+t)(1-t^2)^32 times the remaining
+coefficient sum. K<=1/ln2 also follows from convexity of W and W'(1)=1/ln2.
+All divisions by zero at t=1 are thus avoided.
+
+The module checks F''>=(tW(t))'' once for each exponent on [.523,1]. To see
+the simple universal bound for the right side, write v=1-t^2. Then
+    ln2 (tW)''=t sum_(j>=0) [2/(2j+1)+1/(2j+3)] v^j <= 7/3.
+Termwise, the coefficient for j=0 is 7/3. For j>=1 the coefficient is less
+than 3/(2j+1), while (2j+1)binom(2j,j)/4^j increases and is at least 3/2.
+Comparison with (7/3)/sqrt(1-v) proves the inequality. A more precise check on
+any individual interval uses its first eight terms and the remaining geometric
+series (coefficients decrease). If the curvature check succeeds, F-Gamma tW
+is convex and its secant Q-Gamma H is increasing. Also H'-K'=W'>=0.
+Consequently Q-Gamma K is increasing and subtracting I(1-t)/(1-t), which
+decreases with t, preserves this. The worst head is exactly the lower endpoint
+1-h. Otherwise an outward grid bound on the two increasing terms separately
+remains valid.
+
+The API is make_net_cost(val,mono,lam_bound,Q,ci,exponent), returning gamma
+and passes(q,s,a,D,h). For diagnostics passes.margins returns the two original
+comparisons followed by the four comparisons of section 3. argv and the actual
+global parameter scan belong to the host verifier.
+
+5. Recovering unused fractional matching weight at each selected head
+
+Take M to be the first k disjoint heads, or those heads together with a. Fix a
+single dyadic g=Gamma(V) valid on all unselected edges, with V as in sections
+2 and 3 when all heads stay on the graph. Write C_e for edge concurrence.
+For g>0 rescale the original fractional matching by assigning each unselected
+edge s the weight w'_s=F(n_s)/(g W(C_s)), with zero weight if W(C_s)=0.
+Then w'_s<=w_s by the bound F(n_s)<=g zeta_s and zeta_s=w_s W(C_s).
+More precisely, if s is incident to a selected head i of negativity t_i,
+    w'_s <= (j_i/g) w_s,    j_i=min(g,Gamma(A(1-t_i))).
+Give i the weight 1-(j_i/g)(1-w_i). At either endpoint of i the original
+weights of the other edges sum to at most 1-w_i. Hence the new weights sum
+to at most one at every vertex, including vertices with no selected edge.
+This argument also covers a single unselected edge touching two different
+selected heads. The new fractional matching may therefore be averaged over
+actual matchings, without any assumption on independence of the marginals.
+The case g=0 means the unselected objective vanishes and the corresponding
+formulas follow directly.
+
+After multiplying by g, the amount charged to a selected edge is at least
+    (g-j_i) W(t_i)+j_i zeta_lower(t_i).
+For each initial head, zeta_lower(t)=tW(t) is available. For the extra
+selected a, keep the certified z_a from section 3. This pays for the
+unselected objectives exactly by their assigned weights. The net head
+secant now has the lower bound Q(t)-g H(t)+(g-j_i)W(t). Its last term is
+nondecreasing with the true t: the cap A(1-t) decreases and the required
+ratio supremum decreases. In interval arithmetic it is enough to bound
+j_i from above on the entire subinterval by evaluating gamma at its largest
+possible cap and use W at its left endpoint. This argument needs only an
+upper bound on j_i and does not require the rounded enclosures themselves
+to be monotone across different calls.
+
+These are diagnostics 7 and 8. At p=4, q=.45, x=y=.8 (D=.44, a=.56),
+diagnostic 8 has rigorous lower margin 0.00822979327. At q=.39, x=y=.7
+the same diagnostic gives 0.02552854146. In both cases all six preceding
+diagnostics have negative lower margins; the extra comparison is substantive.
+
+6. Recovering head weights together with a second full matching
+
+When all chosen heads are at least c=.523, retain a global cap V from section 5
+but first use g=Gamma(min(c,V)) (the smaller of this number and the full cap
+bound is allowed). To each unselected edge assign min(w_j,F_j/(gW(C_j))).
+Thus no edge is overweight, and any contribution not paid by this first
+fractional matching is zero on n<=c. For positive excess (F_j-g zeta_j)_+,
+use
+    F_j-g zeta_j <= m W(C_j),
+    m=min(1-g, V[Gamma(V)-g]_+).
+Indeed zeta_j=w_j W(C_j), w_j<=n_j<=V, and F_j<=zeta_j<=W(C_j).
+All unselected edges with positive excess have n_j>c, so they form a single
+matching with every selected head: two such adjacent edges would violate the
+physical adjacent-sum bound n_i+n_j<1.045. Use m times the full matching
+entropy inequality for this second matching.
+
+The first fractional matching still assigns the chosen head i the weight
+1-(j_i/g)(1-w_i), where j_i=min(g,Gamma(A(1-t_i))). The total budget is
+(g+m)(k+s), and the combined head expense is at least
+    (g+m-j_i) W(t_i)+j_i zeta_lower(t_i).
+Both coefficients g and m are fixed dyadic upper bounds computed once on
+each input box. For the original heads this changes the lower net secant to
+    Q(t)-(g+m)H(t)+(g+m-j_i)W(t).
+Section 4 still makes its minimum occur at the lowest head when the curvature
+test passes, since g+m<=1. The cap on the incident ratio is evaluated at its
+largest possible argument. For the additional head a the more general local
+z_a bound from section 3 applies directly. If g=0 the unpaid weak scores
+vanish, the limiting first budget is zero, and the second matching suffices.
+
+Diagnostics 9 and 10 use k and k+1 selected heads, respectively. Diagnostic
+10 is applied only when a>=.523. At p=4, q=.47, x=y=.79 the first nine
+interval lower margins are negative, while the tenth exceeds .0109909761.
+At p=3.95 its lower margin at the same point is -.01206893643. These are
+comparisons on a box of physically necessary scalar parameters, rather than
+a search for realized quantum states.
+
+7. Certified local refinements used by the current module
+
+On 1/4<=n<=1/3 the stronger bound zeta>=(42/25)n^3 holds. Use the original
+ordinary-negativity manuscript's two-qubit inputs, with b the positive maximal
+Bell score:
+    0<=b<=n,   w>=max(b,n/2),   C>=n,
+    C >= 2n(1+n-b)/(1+b+sqrt((1+b)^2-4n(1+n-b))).
+The displayed rationalized root increases with n and decreases with b on the
+admissible region. For a rectangle with n>=n0, b<=b1, its numerator at
+(n0,b1) is a lower bound and its denominator there is an upper bound. If the
+discriminant at (n0,b1) is negative, the rectangle has no admissible point.
+Use this lower concurrence to evaluate W by the binary entropy and directed
+rational logarithm enclosures. theorem3_middle_edge_cost.py bisects rectangles
+and strictly encloses wW(C) relative to the upper n^3 on the same rectangle.
+It covers the entire domain with 564 rational leaves, requiring only the simple
+filter-weight lower bound n/2. Its result also implies the requested factor 8/5.
+
+The ratio envelope now takes the maximum over three regions, using .708 F/n^3
+through 1/4, (25/42)F/n^3 on [1/4,1/3], and F/(nW) thereafter. At p=4 this
+gives Gamma(.35)<=.496143989843. The cumulative weak estimate through 1/2 is
+also available as before. For a fixed head whose entire interval lies inside
+[1/4,1/3], the same new zeta lower bound can be subtracted.
+
+In all incident caps A(1-t), additionally take the minimum with
+1.093-1.08t and 1.121-1.12t; see theorem3_adjacent_cost.py for the two
+endpoint-support certificates. In the host's p=4 probe q=.5, x=.62, y=.94,
+the current diagnostic 10 has lower margin .01144481417. At p=3.95, the
+same point still has a strictly negative interval for every recorded test.
+
+Full host reruns after incorporation of these local refinements:
+    python -B theorem3-projection-20261206.py 4
+    PASS p=4, q_slabs=0:256, boxes=40259, maximum_depth=26
+The separate full run at 3.95 did not close; it reached dyadic grid resolution
+near q=.37890625, x=.48523673, y=.76969147. This limits the present sufficient
+tests and gives no physical lower bound on the optimal exponent.
