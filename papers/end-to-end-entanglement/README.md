@@ -1,0 +1,9 @@
+# Certifying End-to-End Entanglement from Separable Nearest-Neighbor Marginals
+
+Dong-Dong Dong · Preprint, 11 December 2026
+
+[Read the paper](end-to-end-entanglement.pdf) · [Download proof certificates (ZIP)](end-to-end-entanglement-certificates.zip) · [Browse proof files](certificates/) · [Paper webpage](https://brusedong-ux.github.io/quantum-information-research-notes/papers/end-to-end-entanglement/)
+
+For every chain length, the paper constructs separable nearest-neighbor marginals that force genuine multipartite entanglement in every compatible state and single out the endpoints as the only entangled two-qubit pair. For an explicit family, both certification radii scale as the inverse cube of the number of sites.
+
+The [verification instructions](certificates/README.txt) describe three exact arithmetic checks and their expected output.
