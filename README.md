@@ -42,7 +42,7 @@ For pure states, the paper bounds the sum of powers of ordinary two-qubit logari
 
 **Main result:** The paper gives a sharp upper bound on the sum of powered cross-cut two-qubit negativities at fixed global negativity for pure states. For mixed states it gives the exact minimum global convex-roof extended negativity at each fixed cross-cut power sum. Both bounds hold for powers at or above 7/2 on arbitrary multiqubit cuts and at or above 2 on four-qubit two-versus-two cuts.
 
-[Paper and proof files](papers/cross-cut-negativity/) · [PDF](papers/cross-cut-negativity/MS7-Negativity.pdf) · [Proof certificates (ZIP)](papers/cross-cut-negativity/cross-cut-negativity-certificates.zip)
+[Paper and proof files](papers/cross-cut-negativity/) · [PDF](papers/cross-cut-negativity/MS7-Negativity.pdf) · [Proof certificates (ZIP)](papers/cross-cut-negativity/cross-cut-negativity-certificates.zip) · [Verification scripts and instructions](verification/cross-cut-negativity/)
 
 ## Sharp Bounds on Pairwise Entanglement of Formation Across Multiqubit Bipartitions
 
