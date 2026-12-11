@@ -6,7 +6,7 @@ Research manuscripts and written proofs in quantum information theory. Each entr
 
 **Author:** Dong-Dong Dong
 
-**Main result:** For every chain length, the paper constructs separable nearest-neighbor marginals that force genuine multipartite entanglement in every compatible state and single out the endpoints as the only entangled two-qubit pair. For an explicit family, both certification radii scale as the inverse cube of the number of sites.
+**Main result:** For every open qubit chain with three or more sites, the paper constructs separable nearest-neighbor marginals that force genuine multipartite entanglement in every compatible state and single out the endpoints as the only entangled two-qubit pair. For an explicit family, both certification radii scale as the inverse cube of the number of sites.
 
 [Paper and proof files](papers/end-to-end-entanglement/) · [PDF](papers/end-to-end-entanglement/end-to-end-entanglement.pdf) · [Proof certificates (ZIP)](papers/end-to-end-entanglement/end-to-end-entanglement-certificates.zip) · [Paper webpage](https://brusedong-ux.github.io/quantum-information-research-notes/papers/end-to-end-entanglement/)
 
