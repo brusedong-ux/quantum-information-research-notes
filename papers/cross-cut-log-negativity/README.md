@@ -1,8 +1,8 @@
 # Logarithmic-negativity sharing and global entanglement bounds
 
-Dong-Dong Dong · Preprint, 7 December 2026
+Dong-Dong Dong · Preprint, 12 December 2026
 
-[Read the paper](MS7-LogNegativity.pdf) · [Download proof certificates (ZIP)](cross-cut-log-negativity-certificates.zip) · [Browse verification instructions and source](certificates/) · [Paper webpage](https://brusedong-ux.github.io/quantum-information-research-notes/papers/cross-cut-log-negativity/)
+[Read the paper](MS7-LogNegativity.pdf) · [Download proof certificates (ZIP)](cross-cut-log-negativity-certificates.zip) · [Verification instructions](certificates/) · [Paper webpage](https://brusedong-ux.github.io/quantum-information-research-notes/papers/cross-cut-log-negativity/)
 
 ## Results and scope
 
@@ -11,11 +11,11 @@ For a pure multiqubit state, the paper bounds the sum of powers of the ordinary 
 | Cut | Pure-state bound | Mixed-state sharp lower bound |
 | --- | --- | --- |
 | Single focal qubit | α ≥ 2 (optimal) | α ≥ 2 |
-| Four qubits, two versus two | α ≥ 1257/512 | α ≥ 653/256 |
-| Arbitrary multiqubit cut | α ≥ 3.99 | α ≥ 3.99 |
+| Four qubits, two versus two | α ≥ 35/16 | α ≥ 653/256 |
+| Arbitrary multiqubit cut | α ≥ 149/40 | α ≥ 149/40 |
 
-These ranges cover the full piecewise boundary. On arbitrary cuts the paper conjectures that the pure-state bound already holds at α = 2.
+These ranges cover the full piecewise boundary. The first branch of the four-qubit pure-state bound already holds for α ≥ 131/64. A four-qubit spin-one singlet violates the pure-state boundary at α = 2. It gives a necessary exponent of approximately 2.04885649 on every cut with at least two qubits on each side. The optimal uniform exponent on these cuts remains open.
 
 ## Verification
 
-The [certificate directory](certificates/) contains the programs and run instructions for the interval and scalar checks in the appendices. The [downloadable archive](cross-cut-log-negativity-certificates.zip) provides the same files for local use. The analytic arguments and their cited inputs are given in the manuscript.
+The [verification instructions](certificates/) explain which checks accompany each appendix. The [proof archive](cross-cut-log-negativity-certificates.zip) contains the current certificates and replay commands. The analytic arguments are in the paper.
