@@ -24,9 +24,9 @@ Research manuscripts and written proofs in quantum information theory. Each entr
 
 **Author:** Dong-Dong Dong
 
-**Main result:** For fixed finite tripartite dimensions, a finite monogamy exponent for entanglement of formation exists exactly when at least one subsystem is a qubit. The paper gives a dimension-dependent sharing bound at arbitrary total entanglement, determines the sharp weak-entanglement boundary, and quantifies the approach to the optimal retained fraction for two qutrit partners.
+**Main result:** For fixed finite tripartite dimensions with each local dimension at least two, a finite monogamy exponent for entanglement of formation exists exactly when at least one subsystem is a qubit. When the focus has dimension at least three and one partner is a qubit, the optimal exponent is ln(2)/ln(3/2) ≈ 1.709511. When only the focus is a qubit, the optimal exponent is greater than 1.3879579 and at most 1.64. The paper gives a dimension-dependent sharing bound at arbitrary total entanglement, determines the sharp weak-entanglement boundary, and quantifies the approach to the optimal retained fraction for two qutrit partners.
 
-[Paper and proof files](papers/eof-monogamy/) · [PDF](papers/eof-monogamy/eof-monogamy.pdf) · [Proof certificates (ZIP)](papers/eof-monogamy/eof-monogamy-certificates.zip) · [Results and supplements](https://brusedong-ux.github.io/quantum-information-research-notes/papers/eof-monogamy/)
+[Paper and proof files](papers/eof-monogamy/) · [PDF](papers/eof-monogamy/eof-monogamy.pdf) · [Updated power proofs and verification (ZIP)](papers/eof-monogamy/optimal-powers-verification.zip) · [Results and supplements](https://brusedong-ux.github.io/quantum-information-research-notes/papers/eof-monogamy/)
 
 
 ## Logarithmic-negativity sharing and global entanglement bounds
