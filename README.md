@@ -2,6 +2,15 @@
 
 Research manuscripts and written proofs in quantum information theory. Each entry includes a PDF and a short description of its results.
 
+## Equivalence of pure and mixed catalysts for exact entanglement transformations
+
+**Author:** Dong-Dong Dong
+
+**Main result:** For finite-dimensional bipartite pure states, every deterministic exact LOCC transformation enabled by a finite mixed catalyst is also enabled by a finite pure catalyst. The proof extends the strict catalytic-majorization criterion to mixed catalysts. An explicit pair of states shows that the previously known weak Rényi conditions are insufficient for exact conversion.
+
+[Paper folder](papers/exact-entanglement-catalysis/) · [PDF](papers/exact-entanglement-catalysis/exact-entanglement-catalysis.pdf) · [Paper webpage](https://brusedong-ux.github.io/quantum-information-research-notes/papers/exact-entanglement-catalysis/)
+
+
 ## Certifying End-to-End Entanglement from Separable Nearest-Neighbor Marginals
 
 **Author:** Dong-Dong Dong
