@@ -4,6 +4,8 @@ Verification scripts for the arithmetic certificates in the preprint by Dong-Don
 
 [Paper (PDF)](../MS7-Negativity.pdf) · [Paper webpage](https://brusedong-ux.github.io/quantum-information-research-notes/papers/cross-cut-negativity/) · [Certificate ZIP](../cross-cut-negativity-certificates.zip)
 
+For the December 12 revision, see the [verification index](../../../verification/cross-cut-negativity/) for the new checks in Appendices E and F. This directory holds the earlier checkers.
+
 ## Run the checks
 
 Use Python 3.12 and Node.js 24 to match the verified environment. Python uses only the standard library. The Node.js checker has no package dependencies. If your system names Python 3 `python3`, use that command in place of `python`.
