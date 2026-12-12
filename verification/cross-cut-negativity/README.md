@@ -4,9 +4,13 @@ Dong-Dong Dong · Ordinary negativity
 
 [Paper (PDF)](../../papers/cross-cut-negativity/MS7-Negativity.pdf) · [Certificate ZIP](../../papers/cross-cut-negativity/cross-cut-negativity-certificates.zip) · [Paper webpage](https://brusedong-ux.github.io/quantum-information-research-notes/papers/cross-cut-negativity/)
 
-These nine scripts reproduce the finite arithmetic checks in Appendices A–D. The paper gives the analytic reductions and the cited inputs. The arbitrary-cut certificate checks the bound at α = 7/2. The four-qubit checks concern the 2|2 cut at α = 2.
+The December 12 revision adds the certificates for α = 8/3 on arbitrary cuts (Appendix E) and α = 2 on 2|r cuts (Appendix F). The checks used in the earlier appendices remain available.
 
-## Running the checks
+## December 12 revision
+
+See the [replay instructions](proofs/december-2026/README.md) for Appendices E and F. Run the new checks from `proofs/december-2026/` in this directory or in the extracted ZIP. The archive also includes the supporting derivations.
+
+## Running the earlier checks
 
 Use Python 3.12 and Node.js 24 to reproduce the tested environment. Both use only built-in libraries. If your Python 3 command is `python3`, substitute it for `python` below. Run the commands from the repository root. If you extracted the ZIP, start in the directory containing `proofs/` and skip the `cd` line.
 
@@ -29,7 +33,7 @@ python -B proofs/four-qubit/replay_pure_cone.py
 python -B proofs/four-qubit/check_small_matching.py
 ```
 
-Keep the directory layout intact. `joint_seven_halves_verify.py` imports routines from `lower4_verify.py` and `two_strong_heads_verify.py`. Appendix D uses the Appendix B arithmetic checks again after the mixed-state reduction.
+Keep the directory layout intact. `joint_seven_halves_verify.py` imports routines from `lower4_verify.py` and `two_strong_heads_verify.py`. In the revised paper, Appendix D gives the mixed-state projection and inversion arguments.
 
 ## Expected results
 
