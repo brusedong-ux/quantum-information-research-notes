@@ -2,7 +2,7 @@
 
 Dong-Dong Dong · Preprint, 7 December 2026
 
-[Read the paper](four-qubit-entanglement-sharing.pdf) · [Download proof certificates (ZIP)](four-qubit-entanglement-sharing-certificates.zip) · [Browse proof files](certificates/)
+[Read the paper](https://doi.org/10.5281/zenodo.25308701) · [Download proof certificates (ZIP)](four-qubit-entanglement-sharing-certificates.zip) · [Browse proof files](certificates/)
 
 For pure and mixed four-qubit states across a two-versus-two cut, the paper determines the maximum sum of powers of all four cross-pair concurrences at fixed subsystem purity for every real power α ≥ 2. It identifies the transition between equal and concentrated sharing. The smallest power for which concentration is optimal at every purity is 6.
 
