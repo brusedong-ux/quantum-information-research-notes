@@ -2,7 +2,7 @@
 
 Dong-Dong Dong · Ordinary negativity
 
-[Paper (PDF)](../../papers/cross-cut-negativity/MS7-Negativity.pdf) · [Certificate ZIP](../../papers/cross-cut-negativity/cross-cut-negativity-certificates.zip) · [Paper webpage](https://brusedong-ux.github.io/quantum-information-research-notes/papers/cross-cut-negativity/)
+[Paper (PDF)](../../papers/cross-cut-negativity/MS7-Negativity.pdf) · [Certificate ZIP](../../papers/cross-cut-negativity/cross-cut-negativity-certificates.zip)
 
 The December 12 revision adds the certificates for α = 8/3 on arbitrary cuts (Appendix E) and α = 2 on 2|r cuts (Appendix F). The checks used in the earlier appendices remain available.
 

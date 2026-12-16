@@ -2,7 +2,7 @@
 
 Dong-Dong Dong · Preprint, 12 December 2026
 
-[Read the paper](MS7-LogNegativity.pdf) · [Download proof certificates (ZIP)](cross-cut-log-negativity-certificates.zip) · [Verification instructions](certificates/) · [Paper webpage](https://brusedong-ux.github.io/quantum-information-research-notes/papers/cross-cut-log-negativity/)
+[Read the paper](MS7-LogNegativity.pdf) · [Download proof certificates (ZIP)](cross-cut-log-negativity-certificates.zip) · [Verification instructions](certificates/)
 
 ## Results and scope
 

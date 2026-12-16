@@ -2,7 +2,7 @@
 
 Verification scripts for the arithmetic certificates in the preprint by Dong-Dong Dong.
 
-[Paper (PDF)](../MS7-Negativity.pdf) · [Paper webpage](https://brusedong-ux.github.io/quantum-information-research-notes/papers/cross-cut-negativity/) · [Certificate ZIP](../cross-cut-negativity-certificates.zip)
+[Paper (PDF)](../MS7-Negativity.pdf) · [Certificate ZIP](../cross-cut-negativity-certificates.zip)
 
 For the December 12 revision, see the [verification index](../../../verification/cross-cut-negativity/) for the new checks in Appendices E and F. This directory holds the earlier checkers.
 

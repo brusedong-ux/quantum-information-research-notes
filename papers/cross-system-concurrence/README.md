@@ -2,7 +2,7 @@
 
 Dong-Dong Dong, Wen-Hao Zhang, Xue-Ke Song, Liu Ye, and Dong Wang · Preprint, 5 December 2026
 
-[Read the paper](cross-system-pairwise-entanglement.pdf) · [Download proof certificates (ZIP)](cross-system-concurrence-certificates.zip) · [Verification instructions and source](certificates/) · [Paper webpage](https://brusedong-ux.github.io/quantum-information-research-notes/papers/cross-system-concurrence/)
+[Read the paper](cross-system-pairwise-entanglement.pdf) · [Download proof certificates (ZIP)](cross-system-concurrence-certificates.zip) · [Verification instructions and source](certificates/)
 
 The paper derives bounds on global I-concurrence from reduced two-qubit concurrences across a multiqubit cut. The accompanying certificate concerns Theorem 4 and Appendix B. It verifies the maximizing branch for the sum of nine squared cross-pair concurrences at fixed subsystem purity within the six-qubit symmetric paired family specified in the paper.
 

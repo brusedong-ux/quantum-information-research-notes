@@ -4,7 +4,7 @@
 
 For fixed finite tripartite dimensions with each local dimension at least two, a finite monogamy exponent for entanglement of formation exists exactly when at least one subsystem is a qubit. When the focus has dimension at least three and one partner is a qubit, the optimal exponent is ln(2)/ln(3/2) ≈ 1.709511. When only the focus is a qubit, the optimal exponent is greater than 1.3879579 and at most 1.64. The paper gives a dimension-dependent sharing bound at arbitrary total entanglement, determines the sharp weak-entanglement boundary, and quantifies the approach to the optimal retained fraction for two qutrit partners.
 
-[Paper PDF](eof-monogamy.pdf) · [Updated power proofs and verification (ZIP)](optimal-powers-verification.zip) · [Preprint page](https://brusedong-ux.github.io/quantum-information-research-notes/papers/eof-monogamy/)
+[Paper PDF](eof-monogamy.pdf) · [Updated power proofs and verification (ZIP)](optimal-powers-verification.zip)
 
 ## Supplemental proofs
 
