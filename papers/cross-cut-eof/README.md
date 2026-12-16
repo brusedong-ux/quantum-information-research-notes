@@ -2,7 +2,7 @@
 
 **Authors:** Dong-Dong Dong, Tariq Aziz, Xue-Ke Song, Liu Ye, and Dong Wang
 
-[Manuscript with Supplemental Material](sharp-bounds-on-pairwise-entanglement-of-formation.pdf) · [Proof certificates (ZIP)](cross-cut-eof-certificates.zip) · [Verification instructions and source](certificates/) · [Version cross-cut-eof-v2](https://github.com/brusedong-ux/quantum-information-research-notes/releases/tag/cross-cut-eof-v2)
+[Manuscript with Supplemental Material](https://doi.org/10.5281/zenodo.25308885) · [Proof certificates (ZIP)](cross-cut-eof-certificates.zip) · [Verification instructions and source](certificates/) · [Zenodo v1](https://doi.org/10.5281/zenodo.25308858)
 
 The [certificate snapshot](certificates/) (source commit `d613cf4`) contains the interval checks for the optimal focal exponent, the four-qubit boundary and the arbitrary-cut sufficient exponent. The analytic proofs appear in the Supplemental Material.
 
