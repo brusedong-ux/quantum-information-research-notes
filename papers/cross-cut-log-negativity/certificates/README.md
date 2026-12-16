@@ -1,6 +1,6 @@
 # Proof certificates
 
-These checks accompany Dong-Dong Dong's *Logarithmic-negativity sharing and global entanglement bounds*, revised 12 December 2026. In the [paper](../MS7-LogNegativity.pdf), Appendix A proves the optimal single-qubit focal result. Appendix B proves the four-qubit pure-state boundary and gives the spin-one singlet counterexample. Appendix C covers arbitrary cuts. Appendix D gives the mixed-state minima.
+These checks accompany Dong-Dong Dong's *Logarithmic-negativity sharing and global entanglement bounds*, revised 12 December 2026. In the [paper](https://doi.org/10.5281/zenodo.25308839), Appendix A proves the optimal single-qubit focal result. Appendix B proves the four-qubit pure-state boundary and gives the spin-one singlet counterexample. Appendix C covers arbitrary cuts. Appendix D gives the mixed-state minima.
 
 Download and extract the [proof archive](../cross-cut-log-negativity-certificates.zip). From its top-level directory, run `python -B check_current.py` with assertions enabled. This checks the archive manifest, reruns the focal and arbitrary-cut checks, audits the low-branch source and regenerates the high-branch source. It also checks the exact integer inequalities certifying the spin-one counterexample at exponent 2.
 
