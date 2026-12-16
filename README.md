@@ -8,7 +8,7 @@ Research manuscripts and written proofs in quantum information theory. Each entr
 
 **Main result:** For finite-dimensional bipartite pure states, every deterministic exact LOCC transformation enabled by a finite mixed catalyst is also enabled by a finite pure catalyst. The proof extends the strict catalytic-majorization criterion to mixed catalysts. An explicit pair of states shows that the previously known weak Rényi conditions are insufficient for exact conversion.
 
-[Paper folder](papers/exact-entanglement-catalysis/) · [PDF](papers/exact-entanglement-catalysis/exact-entanglement-catalysis.pdf) · [Paper webpage](https://brusedong-ux.github.io/quantum-information-research-notes/papers/exact-entanglement-catalysis/)
+[Paper folder](papers/exact-entanglement-catalysis/) · [PDF](papers/exact-entanglement-catalysis/exact-entanglement-catalysis.pdf)
 
 
 ## Certifying End-to-End Entanglement from Separable Nearest-Neighbor Marginals
@@ -17,7 +17,7 @@ Research manuscripts and written proofs in quantum information theory. Each entr
 
 **Main result:** For every open qubit chain with three or more sites, the paper constructs separable nearest-neighbor marginals that force genuine multipartite entanglement in every compatible state and single out the endpoints as the only entangled two-qubit pair. For an explicit family, both certification radii scale as the inverse cube of the number of sites.
 
-[Paper and proof files](papers/end-to-end-entanglement/) · [PDF](papers/end-to-end-entanglement/end-to-end-entanglement.pdf) · [Proof certificates (ZIP)](papers/end-to-end-entanglement/end-to-end-entanglement-certificates.zip) · [Paper webpage](https://brusedong-ux.github.io/quantum-information-research-notes/papers/end-to-end-entanglement/)
+[Paper and proof files](papers/end-to-end-entanglement/) · [PDF](papers/end-to-end-entanglement/end-to-end-entanglement.pdf) · [Proof certificates (ZIP)](papers/end-to-end-entanglement/end-to-end-entanglement-certificates.zip)
 
 
 ## Monogamy Fades in High Dimensions for Entanglement of Formation
